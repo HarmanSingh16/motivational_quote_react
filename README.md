@@ -1,16 +1,81 @@
-# React + Vite
+# 🌞 Daily Motivation Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application that fetches a random motivational quote from an external API and allows users to like or unlike quotes. Liked quotes are stored in `localStorage`, ensuring persistence across page reloads.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📌 Project Overview
 
-## React Compiler
+Students often need a quick dose of motivation. This dashboard provides:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- A random motivational quote
+- Author name
+- Like/Unlike functionality
+- A list of all liked quotes
+- Persistent storage using localStorage
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Features
+
+- Fetch random quote from API
+- Display quote and author
+- Loading state while fetching data
+- Disable buttons during API call
+- Toggle Like ❤️ / Unlike ❤️
+- Display total number of liked quotes
+- Show list of liked quotes
+- Persist liked quotes using `localStorage`
+
+---
+
+## 🛠 Tech Stack
+
+- React (Hooks)
+- JavaScript (ES6+)
+- Fetch API
+- Browser localStorage
+
+---
+
+## 🔗 API Used
+https://motivational-spark-api.vercel.app/api/quotes/random
+
+
+- Method: GET
+- Returns: JSON object containing `quote` and `author`
+
+---
+
+## 🧠 Learning Outcomes
+
+This project demonstrates:
+
+- API integration using `fetch`
+- `useEffect` for side effects
+- State management using `useState`
+- Lazy state initialization
+- Array state updates (add/remove items)
+- Conditional rendering
+- Toggle logic
+- Local storage persistence
+- UI state handling (loading, disabled buttons)
+
+---
+
+## 📂 State Management
+
+The following states are used:
+
+- `quote` → Stores current quote
+- `author` → Stores quote author
+- `loading` → Controls loading UI state
+- `likedQuotes` → Stores array of liked quotes
+
+### Lazy Initialization Example
+
+```javascript
+const [likedQuotes, setLikedQuotes] = useState(() => {
+  const saved = localStorage.getItem("likedQuotes");
+  return saved ? JSON.parse(saved) : [];
+});
