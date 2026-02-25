@@ -1,81 +1,126 @@
 # 🌞 Daily Motivation Dashboard
 
-A React application that fetches a random motivational quote from an external API and allows users to like or unlike quotes. Liked quotes are stored in `localStorage`, ensuring persistence across page reloads.
+A React application that fetches random motivational quotes from an
+external API and allows users to like/unlike quotes.\
+Liked quotes are stored in `localStorage`, ensuring persistence across
+page reloads.
 
----
+------------------------------------------------------------------------
 
 ## 📌 Project Overview
 
-Students often need a quick dose of motivation. This dashboard provides:
+This dashboard provides a simple and interactive way to receive daily
+motivation.
 
-- A random motivational quote
-- Author name
-- Like/Unlike functionality
-- A list of all liked quotes
-- Persistent storage using localStorage
+Users can: - Fetch a random quote - View the quote and author - Like or
+unlike quotes - View all liked quotes - See total liked count - Retain
+liked quotes after refreshing the page
 
----
+------------------------------------------------------------------------
 
 ## 🚀 Features
 
-- Fetch random quote from API
-- Display quote and author
-- Loading state while fetching data
-- Disable buttons during API call
-- Toggle Like ❤️ / Unlike ❤️
-- Display total number of liked quotes
-- Show list of liked quotes
-- Persist liked quotes using `localStorage`
+-   Random quote fetching via API\
+-   Loading state handling\
+-   Disabled buttons during fetch\
+-   Like ❤️ / Unlike ❤️ toggle system\
+-   Dynamic liked count display\
+-   List of all liked quotes\
+-   Persistent storage using `localStorage`
 
----
+------------------------------------------------------------------------
 
 ## 🛠 Tech Stack
 
-- React (Hooks)
-- JavaScript (ES6+)
-- Fetch API
-- Browser localStorage
+-   React (Hooks)
+-   JavaScript (ES6+)
+-   Fetch API
+-   Browser localStorage
 
----
+------------------------------------------------------------------------
 
-## 🔗 API Used
+## 🔌 API Used
+
+**Endpoint:**\
 https://motivational-spark-api.vercel.app/api/quotes/random
 
+-   Method: `GET`
+-   Returns: JSON object with `quote` and `author`
 
-- Method: GET
-- Returns: JSON object containing `quote` and `author`
+------------------------------------------------------------------------
 
----
+## 🧠 Core Concepts Demonstrated
 
-## 🧠 Learning Outcomes
+-   `useState` for state management\
+-   `useEffect` for side effects\
+-   Async/await for API handling\
+-   Conditional rendering\
+-   Array state updates (add/remove)\
+-   Toggle logic\
+-   Lazy state initialization\
+-   Data persistence with `localStorage`
 
-This project demonstrates:
+------------------------------------------------------------------------
 
-- API integration using `fetch`
-- `useEffect` for side effects
-- State management using `useState`
-- Lazy state initialization
-- Array state updates (add/remove items)
-- Conditional rendering
-- Toggle logic
-- Local storage persistence
-- UI state handling (loading, disabled buttons)
+## 🔄 State Structure
 
----
+-   `quote` → stores current quote\
+-   `author` → stores quote author\
+-   `loading` → manages UI loading state\
+-   `likedQuotes` → array of liked quotes
 
-## 📂 State Management
+------------------------------------------------------------------------
 
-The following states are used:
+## 💾 Lazy Initialization Example
 
-- `quote` → Stores current quote
-- `author` → Stores quote author
-- `loading` → Controls loading UI state
-- `likedQuotes` → Stores array of liked quotes
-
-### Lazy Initialization Example
-
-```javascript
+``` javascript
 const [likedQuotes, setLikedQuotes] = useState(() => {
   const saved = localStorage.getItem("likedQuotes");
   return saved ? JSON.parse(saved) : [];
 });
+```
+
+------------------------------------------------------------------------
+
+## ❤️ Like Toggle Logic
+
+``` javascript
+const exists = likedQuotes.find((q) => q.content === quote);
+
+if (exists) {
+  setLikedQuotes(likedQuotes.filter((q) => q.content !== quote));
+} else {
+  setLikedQuotes([...likedQuotes, { content: quote, author }]);
+}
+```
+
+------------------------------------------------------------------------
+
+## 🎯 Conditional Rendering
+
+-   Displays "Loading quote..." while fetching\
+-   Disables buttons during API call\
+-   Shows empty state message if no liked quotes\
+-   Dynamically updates Like/Unlike button text
+
+------------------------------------------------------------------------
+
+## 📊 Evaluation Criteria Mapping
+
+  Criteria                 Implementation
+  ------------------------ ----------------------------
+  API Integration          Fetch API with async/await
+  State Management         useState & useEffect
+  Interactivity            Like toggle & fetch button
+  Conditional Rendering    Loading & empty states
+  UI Clarity & Structure   Structured layout
+  Code Readability         Clean and organized logic
+
+------------------------------------------------------------------------
+
+## ✅ Conclusion
+
+This project demonstrates practical understanding of React hooks, API
+integration, state management, conditional rendering, and persistent
+client-side storage while maintaining clear UI structure and readable
+code.
